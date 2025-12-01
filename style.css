@@ -1,0 +1,444 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #1b2735 0, #000 55%);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow: hidden;
+    color: #f9f9f9;
+  }
+  
+  .scene {
+    position: relative;
+    width: 320px;
+    height: 480px;
+    border-radius: 24px;
+    padding: 24px 16px 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.9));
+    box-shadow:
+      0 0 50px rgba(0, 0, 0, 0.7),
+      0 0 120px rgba(255, 0, 80, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  
+  .title {
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 0.4s;
+  }
+  
+  .subtitle {
+    font-size: 12px;
+    opacity: 0.8;
+    text-align: center;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 0.8s;
+  }
+  
+  .kokina-wrapper {
+    position: relative;
+    width: 220px;
+    height: 260px;
+    margin-top: 10px;
+    transform-origin: top center;
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  
+  .kokina-wrapper.sway {
+    animation: sway 3s ease-in-out infinite alternate;
+  }
+  
+  .stem {
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 180px;
+    background: linear-gradient(180deg, #355f26, #182810);
+    border-radius: 999px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  
+    transform-origin: top center;
+    transform: translateX(-50%) scaleY(0);
+    opacity: 0;
+  }
+  
+  .stem::before,
+  .stem::after {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 110px;
+    background: linear-gradient(180deg, #355f26, #182810);
+    border-radius: 999px;
+    transform-origin: top center;
+    opacity: 0;
+  }
+  
+  .stem::before {
+    top: 10px;
+    left: -12px;
+    transform: rotate(-38deg) scaleY(0);
+  }
+  
+  .stem::after {
+    top: 40px;
+    right: -10px;
+    transform: rotate(35deg) scaleY(0);
+  }
+  
+  .stem.drawn {
+    animation: stemDraw 1.4s cubic-bezier(.25,.8,.25,1) forwards;
+  }
+  
+  .stem.drawn::before,
+  .stem.drawn::after {
+    animation: sideStemDraw 1s cubic-bezier(.25,.8,.25,1) forwards 0.4s;
+  }
+  
+  /* Yapraklar */
+  .leaf {
+    position: absolute;
+    width: 42px;
+    height: 16px;
+    background: radial-gradient(circle at 30% 40%, #74c96d, #1f4a21);
+    border-radius: 30px 90px 30px 90px;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+    transform-origin: left center;
+  
+    opacity: 0;
+    transform: scale(0.5) translateY(10px);
+  }
+  
+  .leaf::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 50%;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.35);
+    transform: translateY(-50%);
+    opacity: 0.5;
+  }
+  
+  .leaf.visible {
+    animation: leafIn 0.6s cubic-bezier(.19,1,.22,1) forwards;
+  }
+  
+  .leaf.l1 { top: 105px; left: 32px;  transform-origin: right center; }
+  .leaf.l2 { top: 135px; left: 18px;  transform-origin: right center; }
+  .leaf.l3 { top: 165px; left: 36px;  transform-origin: right center; }
+  .leaf.l4 { top: 110px; right: 30px; transform-origin: left center; }
+  .leaf.l5 { top: 140px; right: 16px; transform-origin: left center; }
+  .leaf.l6 { top: 175px; right: 34px; transform-origin: left center; }
+  .leaf.l7 { top: 95px;  left: 84px;  transform-origin: center; }
+  .leaf.l8 { top: 100px; right: 80px; transform-origin: center; }
+  
+  .berry {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, #ffdfdf, #ff1744 40%, #6b0015 90%);
+    box-shadow:
+      0 0 10px rgba(255, 30, 80, 0.7),
+      0 0 16px rgba(255, 30, 80, 0.4);
+  
+    opacity: 0;
+    transform: scale(0.4) translateY(8px);
+    cursor: pointer;
+  }
+  
+  .berry::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    top: 3px;
+    left: 4px;
+    filter: blur(0.3px);
+  }
+  
+  .berry.visible {
+    animation: berryPopIn 0.45s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  
+  .berry.burst {
+    animation: berryBurst 0.45s cubic-bezier(.34,1.56,.64,1);
+  }
+  
+  .b1 { top: 92px;  left: 100px; }
+  .b2 { top: 112px; left: 74px; }
+  .b3 { top: 116px; left: 132px; }
+  .b4 { top: 138px; left: 58px; }
+  .b5 { top: 140px; left: 148px; }
+  .b6 { top: 165px; left: 86px; }
+  .b7 { top: 170px; left: 124px; }
+  .b8 { top: 188px; left: 104px; }
+  
+  .ribbon {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 34px;
+    background: linear-gradient(135deg, #ff0040, #ff5f7a);
+    border-radius: 999px;
+    box-shadow:
+      0 0 16px rgba(255, 0, 80, 0.6),
+      0 0 40px rgba(255, 0, 80, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    transform-origin: center;
+    transform: translateX(-50%) scale(0.8) translateY(8px);
+  }
+  
+  .ribbon.visible {
+    animation: ribbonIn 0.7s cubic-bezier(.19,1,.22,1) forwards;
+  }
+  
+  .ribbon::before,
+  .ribbon::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    opacity: 0.5;
+  }
+  
+  .ribbon::before { left: 8px; }
+  .ribbon::after  { right: 8px; }
+  
+  .ribbon-text {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #fff;
+    white-space: nowrap;
+  }
+  
+  .code-tag {
+    margin-top: auto;
+    font-size: 11px;
+    opacity: 0.7;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+  }
+  
+  .code-tag span {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .replay-btn {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s ease, transform 0.2s ease;
+  }
+  
+  .replay-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(255,255,255,0.08);
+  }
+  
+  .code-tag.visible {
+    animation: fadeInUp 0.7s.ease forwards;
+  }
+  
+  .snowflake {
+    position: absolute;
+    top: -10px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    filter: blur(0.5px);
+    opacity: 0.7;
+    animation: snow 7s linear infinite;
+  }
+  
+  .s1 { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+  .s2 { left: 25%; animation-duration: 7s; animation-delay: 1s; }
+  .s3 { left: 40%; animation-duration: 6s; animation-delay: 2s; }
+  .s4 { left: 55%; animation-duration: 9s; animation-delay: 0.5s; }
+  .s5 { left: 70%; animation-duration: 7.5s; animation-delay: 1.5s; }
+  .s6 { left: 85%; animation-duration: 6.5s; animation-delay: 0.8s; }
+  .s7 { left: 15%; animation-duration: 8.5s; animation-delay: 2.2s; }
+  .s8 { left: 35%; animation-duration: 7.2s; animation-delay: 3s; }
+  .s9 { left: 60%; animation-duration: 6.8s; animation-delay: 1.8s; }
+  .s10 { left: 80%; animation-duration: 8.2s; animation-delay: 2.8s; }
+  
+  @keyframes sway {
+    0%   { transform: translateY(0) rotate(-4deg); }
+    50%  { transform: translateY(2px) rotate(2deg); }
+    100% { transform: translateY(0) rotate(4deg); }
+  }
+  
+  @keyframes stemDraw {
+    0% {
+      opacity: 0;
+      transform: translateX(-50%) scaleY(0);
+    }
+    70% {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1.05);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1);
+    }
+  }
+  
+  @keyframes sideStemDraw {
+    0% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+  
+  @keyframes leafIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.4) translateY(10px);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.05) translateY(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  @keyframes berryPopIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.4) translateY(8px);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.15) translateY(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  @keyframes berryBurst {
+    0% {
+      transform: scale(1);
+      box-shadow:
+        0 0 10px rgba(255, 30, 80, 0.7),
+        0 0 16px rgba(255, 30, 80, 0.4);
+    }
+    50% {
+      transform: scale(1.4);
+      box-shadow:
+        0 0 18px rgba(255, 90, 150, 1),
+        0 0 32px rgba(255, 90, 150, 0.9);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow:
+        0 0 10px rgba(255, 30, 80, 0.7),
+        0 0 16px rgba(255, 30, 80, 0.4);
+    }
+  }
+  
+  @keyframes ribbonIn {
+    0% {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.8) translateY(8px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.05) translateY(0);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(-50%) scale(1) translateY(0);
+    }
+  }
+  
+  @keyframes snow {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate3d(0, 520px, 0);
+      opacity: 0;
+    }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 400px) {
+    .scene {
+      transform: scale(0.9);
+    }
+  }
+  
